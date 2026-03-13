@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaushik M — Product Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#0A0A0A; --bg2:#111111; --bg3:#161616; --surface:#1C1C1C;
+  --border:#2A2A2A; --border2:#333;
+  --text:#F0EDE8; --muted:#888; --muted2:#555;
+  --accent:#E8C547; --accent2:#D4A843;
+  --green:#4ADE80; --red:#F87171; --blue:#60A5FA;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;font-weight:400;overflow-x:hidden;cursor:none;}
+a,button{cursor:none;}
+
+#cur{position:fixed;width:6px;height:6px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s;}
+#cur2{position:fixed;width:28px;height:28px;border:1px solid rgba(232,197,71,.35);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .15s ease;}
+body.hov #cur{width:10px;height:10px;}
+body.hov #cur2{width:44px;height:44px;border-color:var(--accent);}
+
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border2);}
+
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:.6;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px 56px;z-index:400;background:linear-gradient(to bottom,rgba(10,10,10,.95) 0%,transparent 100%);}
+.nav-id{display:flex;align-items:center;gap:10px;}
+.nav-dot{width:8px;height:8px;background:var(--green);border-radius:50%;animation:blink 2.5s ease infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.nav-name{font-family:'Syne',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
+.nav-status{font-family:'Geist Mono',monospace;font-size:.6rem;color:var(--green);letter-spacing:.06em;background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.2);padding:3px 8px;}
+.nav-links{display:flex;gap:32px;}
+.nav-links a{font-family:'Geist Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .25s;}
+.nav-links a:hover{color:var(--text);}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 420px;gap:0;padding:0 56px;position:relative;overflow:hidden;border-bottom:1px solid var(--border);}
+.hero::after{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(232,197,71,.04) 0%,transparent 70%);pointer-events:none;}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding-right:60px;padding-top:100px;padding-bottom:80px;border-right:1px solid var(--border);}
+.hero-eyebrow{font-family:'Geist Mono',monospace;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:28px;opacity:0;animation:up .6s ease .2s both;}
+.hero-headline{font-family:'Instrument Serif',serif;font-size:clamp(3.2rem,6vw,6rem);font-weight:400;line-height:1.02;margin-bottom:12px;letter-spacing:-.01em;opacity:0;animation:up .6s ease .35s both;}
+.hero-headline .italic{font-style:italic;color:var(--muted);}
+.hero-sub{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(1.4rem,2.5vw,2.2rem);color:var(--accent);margin-bottom:36px;line-height:1.2;opacity:0;animation:up .6s ease .45s both;}
+.hero-bio{font-size:.95rem;font-weight:400;line-height:1.85;color:rgba(240,237,232,.6);max-width:540px;margin-bottom:48px;opacity:0;animation:up .6s ease .55s both;}
+.hero-bio strong{color:var(--text);font-weight:600;}
+.hero-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap;opacity:0;animation:up .6s ease .65s both;}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:12px 24px;transition:all .25s;border:1px solid;}
+.btn-primary{background:var(--accent);color:#000;border-color:var(--accent);}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-2px);}
+.btn-ghost{background:transparent;color:var(--muted);border-color:var(--border2);}
+.btn-ghost:hover{color:var(--text);border-color:var(--muted);}
+.hero-right{display:flex;flex-direction:column;justify-content:center;padding:100px 0 80px 48px;gap:0;opacity:0;animation:fade .8s ease .7s both;}
+
+/* TERMINAL */
+.terminal{background:var(--bg2);border:1px solid var(--border);margin-bottom:24px;}
+.terminal-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--border);}
+.t-dot{width:10px;height:10px;border-radius:50%;}
+.t-dot.r{background:#F87171;}.t-dot.y{background:#FBBF24;}.t-dot.g{background:#4ADE80;}
+.terminal-title{font-family:'Geist Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.08em;margin-left:auto;}
+.terminal-body{padding:18px;}
+.t-line{font-family:'Geist Mono',monospace;font-size:.68rem;line-height:2;color:var(--muted);}
+.t-prompt{color:var(--accent);}
+.t-cmd{color:var(--text);}
+.t-val{color:var(--green);}
+.t-key{color:var(--blue);}
+.t-comment{color:var(--muted2);}
+
+/* STATS */
+.q-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);}
+.q-stat{background:var(--bg2);padding:18px 16px;}
+.q-stat-n{font-family:'Instrument Serif',serif;font-size:2rem;color:var(--accent);line-height:1;}
+.q-stat-l{font-family:'Geist Mono',monospace;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+
+/* SECTIONS */
+.section{padding:96px 56px;border-bottom:1px solid var(--border);}
+.sec-label{display:flex;align-items:center;gap:16px;font-family:'Geist Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:56px;}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border);}
+.sec-label span{color:var(--accent);}
+
+/* IDENTITY */
+.identity{background:var(--bg2);}
+.identity-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);}
+.id-card{background:var(--bg2);padding:40px 36px;position:relative;overflow:hidden;transition:background .3s;}
+.id-card:hover{background:var(--bg3);}
+.id-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s ease;}
+.id-card:hover::before{transform:scaleX(1);}
+.id-icon{font-size:1.6rem;margin-bottom:20px;}
+.id-title{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:12px;letter-spacing:.02em;}
+.id-desc{font-size:.85rem;line-height:1.75;color:rgba(240,237,232,.55);}
+.id-desc strong{color:var(--text);font-weight:600;}
+.id-tag{display:inline-block;margin-top:16px;font-family:'Geist Mono',monospace;font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;background:rgba(232,197,71,.08);border:1px solid rgba(232,197,71,.2);color:var(--accent);}
+
+/* PRODUCTS */
+.products-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;}
+.products-title{font-family:'Instrument Serif',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:400;line-height:1.1;}
+.products-title em{font-style:italic;color:var(--muted);}
+.products-hint{font-family:'Geist Mono',monospace;font-size:.6rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;}
+.product-featured{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-bottom:1px;}
+.product-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);}
+.product-card{background:var(--bg2);padding:44px 40px;position:relative;overflow:hidden;transition:background .3s;display:flex;flex-direction:column;}
+.product-card:hover{background:var(--surface);}
+.product-card.dark{background:var(--surface);}
+.product-card.dark:hover{background:#222;}
+
+.live-badge{display:inline-flex;align-items:center;gap:6px;font-family:'Geist Mono',monospace;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green);padding:4px 10px;background:rgba(74,222,128,.06);border:1px solid rgba(74,222,128,.2);margin-bottom:20px;width:fit-content;}
+.live-badge .dot{width:5px;height:5px;background:var(--green);border-radius:50%;animation:blink 2s infinite;}
+.systems-badge{display:inline-flex;align-items:center;gap:6px;font-family:'Geist Mono',monospace;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);padding:4px 10px;background:rgba(96,165,250,.06);border:1px solid rgba(96,165,250,.2);margin-bottom:20px;width:fit-content;}
+
+.p-num{font-family:'Geist Mono',monospace;font-size:.6rem;letter-spacing:.15em;color:var(--muted2);margin-bottom:12px;}
+.p-title{font-family:'Instrument Serif',serif;font-size:2rem;font-weight:400;line-height:1.1;margin-bottom:8px;}
+.p-role{font-family:'Geist Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:18px;}
+.p-desc{font-size:.88rem;line-height:1.75;color:rgba(240,237,232,.55);margin-bottom:22px;flex:1;}
+.p-desc strong{color:var(--text);}
+
+.p-mockup{background:var(--bg);border:1px solid var(--border2);padding:12px 14px;margin-bottom:22px;font-family:'Geist Mono',monospace;font-size:.6rem;line-height:1.9;color:var(--muted);}
+.p-mockup .mrow{display:flex;justify-content:space-between;align-items:center;}
+.p-mockup .mlabel{color:var(--muted2);font-size:.55rem;}
+.p-mockup .vgreen{color:var(--green);}
+.p-mockup .vyellow{color:var(--accent);}
+.p-mockup .sep{border-top:1px solid var(--border);margin:6px 0;}
+.p-mockup .bar-wrap{height:4px;background:var(--border);flex:1;margin:0 10px;}
+.p-mockup .bar-fill{height:4px;background:var(--accent);}
+
+.p-hl{font-size:.82rem;line-height:1.65;color:rgba(240,237,232,.5);padding:7px 0;border-bottom:1px solid var(--border);display:flex;gap:10px;}
+.p-hl::before{content:'↳';color:var(--accent);flex-shrink:0;font-size:.75rem;margin-top:1px;}
+
+.p-stack{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:20px;}
+.p-tag{font-family:'Geist Mono',monospace;font-size:.52rem;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;background:rgba(255,255,255,.04);border:1px solid var(--border2);color:var(--muted);transition:all .2s;}
+.p-tag:hover{border-color:var(--accent);color:var(--accent);}
+.p-links{display:flex;gap:14px;align-items:center;margin-top:auto;}
+.p-link{font-family:'Geist Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:all .25s;display:inline-flex;align-items:center;gap:6px;}
+.p-link.primary{color:var(--accent);border-bottom:1px solid rgba(232,197,71,.3);padding-bottom:1px;}
+.p-link.primary:hover{border-color:var(--accent);}
+.p-link.ghost{color:var(--muted);}
+.p-link.ghost:hover{color:var(--text);}
+
+/* SYSTEMS */
+.systems-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);}
+.sys-card{background:var(--bg2);padding:36px 32px;transition:background .3s;position:relative;overflow:hidden;}
+.sys-card:hover{background:var(--surface);}
+.sys-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--accent),transparent);opacity:0;transition:opacity .4s;}
+.sys-card:hover::after{opacity:1;}
+.sys-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:8px;}
+.sys-sub{font-family:'Geist Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:16px;}
+.sys-desc{font-size:.85rem;line-height:1.7;color:rgba(240,237,232,.5);margin-bottom:18px;}
+.sys-metrics{display:flex;gap:20px;flex-wrap:wrap;}
+.sys-metric{font-family:'Geist Mono',monospace;font-size:.6rem;color:var(--muted);}
+.sys-metric span{color:var(--accent);font-size:.75rem;}
+
+/* CERTS */
+.certs-flex{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
+.cert{background:var(--bg2);padding:28px 24px;transition:background .3s;}
+.cert:hover{background:var(--surface);}
+.cert-issuer{font-family:'Geist Mono',monospace;font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+.cert-name{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:600;line-height:1.4;}
+
+/* CONTACT */
+.contact-section{background:var(--bg2);}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;}
+.contact-big{font-family:'Instrument Serif',serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:400;line-height:1.05;letter-spacing:-.01em;margin-bottom:28px;}
+.contact-big em{font-style:italic;color:var(--muted);}
+.contact-para{font-size:.9rem;line-height:1.8;color:rgba(240,237,232,.5);margin-bottom:36px;}
+.contact-links{display:flex;flex-direction:column;}
+.c-link{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);text-decoration:none;transition:all .25s;font-family:'Geist Mono',monospace;font-size:.65rem;color:rgba(240,237,232,.45);letter-spacing:.06em;}
+.c-link:hover{color:var(--accent);padding-left:8px;}
+.c-label{font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);width:72px;flex-shrink:0;}
+
+/* FORM */
+.form{display:flex;flex-direction:column;}
+.fg{position:relative;margin-bottom:4px;}
+.fi,.ft{width:100%;background:transparent;border:none;border-bottom:1px solid var(--border2);color:var(--text);font-family:'Syne',sans-serif;font-size:.9rem;padding:18px 0;outline:none;transition:border-color .3s;}
+.fi:focus,.ft:focus{border-color:var(--accent);}
+.fi::placeholder,.ft::placeholder{color:transparent;}
+.ft{resize:none;height:100px;margin-bottom:28px;}
+.fl{position:absolute;top:18px;left:0;font-family:'Geist Mono',monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);transition:all .3s;pointer-events:none;}
+.fi:focus~.fl,.fi:not(:placeholder-shown)~.fl,.ft:focus~.fl,.ft:not(:placeholder-shown)~.fl{top:-12px;font-size:.5rem;color:var(--accent);}
+.fsub{background:var(--accent);border:none;color:#000;font-family:'Geist Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;padding:13px 28px;cursor:none;transition:all .3s;align-self:flex-start;}
+.fsub:hover{background:var(--accent2);transform:translateY(-2px);}
+.fsuccess{display:none;font-family:'Geist Mono',monospace;font-size:.62rem;color:var(--green);padding:12px 0;letter-spacing:.1em;}
+
+footer{padding:24px 56px;display:flex;justify-content:space-between;align-items:center;}
+.foot-l,.foot-r{font-family:'Geist Mono',monospace;font-size:.58rem;color:var(--muted2);letter-spacing:.08em;}
+
+@keyframes up{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fade{from{opacity:0;}to{opacity:1;}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.on{opacity:1;transform:translateY(0);}
+
+@media(max-width:960px){
+  nav{padding:16px 20px;}
+  .nav-links,.nav-status{display:none;}
+  .hero{grid-template-columns:1fr;padding:0 20px;}
+  .hero-left{border-right:none;padding-right:0;padding-top:100px;}
+  .hero-right{display:none;}
+  .section{padding:64px 20px;}
+  .identity-grid,.product-featured,.product-row,.systems-grid,.certs-flex{grid-template-columns:1fr;}
+  .product-featured .dark{display:none;}
+  .contact-inner{grid-template-columns:1fr;gap:40px;}
+  footer{flex-direction:column;gap:8px;padding:20px;text-align:center;}
+  .products-header{flex-direction:column;align-items:flex-start;gap:8px;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<nav>
+  <div class="nav-id">
+    <div class="nav-dot"></div>
+    <span class="nav-name">Kaushik M</span>
+    <span class="nav-status">Open to Work</span>
+  </div>
+  <div class="nav-links">
+    <a href="#products">Products</a>
+    <a href="#systems">Systems</a>
+    <a href="#certs">Credentials</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Product Engineer · AI Systems · Final Year @ Amrita</div>
+    <h1 class="hero-headline">
+      I build products<br>
+      <span class="italic">people actually use.</span>
+    </h1>
+    <p class="hero-sub">Backed by systems that don't break.</p>
+    <p class="hero-bio">
+      Final year CS student who ships <strong>real products with AI</strong> — a financial co-pilot for Indian gig workers, a booking platform, a URL tool — all live, all in production. Also engineers the infrastructure underneath: distributed job queues, threat detection systems, Kubernetes pipelines.
+      <br><br>
+      The ideas are mine. The systems are mine. The code ships.
+    </p>
+    <div class="hero-actions">
+      <a href="#products" class="btn btn-primary">See What I've Built →</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch →</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="t-dot r"></div><div class="t-dot y"></div><div class="t-dot g"></div>
+        <span class="terminal-title">kaushik.sh</span>
+      </div>
+      <div class="terminal-body">
+        <div class="t-line"><span class="t-prompt">→ </span><span class="t-cmd">whoami</span></div>
+        <div class="t-line" style="padding-left:16px;color:var(--text);">Kaushik M — Product Engineer</div>
+        <div class="t-line" style="margin-top:8px;"><span class="t-prompt">→ </span><span class="t-cmd">cat stack.json</span></div>
+        <div class="t-line" style="padding-left:16px;"><span class="t-key">"products"</span>: <span class="t-val">["Next.js","Supabase","Groq AI"]</span></div>
+        <div class="t-line" style="padding-left:16px;"><span class="t-key">"systems"</span>: <span class="t-val">["Java","Python","K8s"]</span></div>
+        <div class="t-line" style="padding-left:16px;"><span class="t-key">"status"</span>: <span style="color:var(--green);">"shipping"</span></div>
+        <div class="t-line" style="margin-top:8px;"><span class="t-prompt">→ </span><span class="t-cmd">ls ./products</span></div>
+        <div class="t-line" style="padding-left:16px;color:var(--accent);">taxwise/&nbsp;&nbsp;sniplink/&nbsp;&nbsp;slotly/</div>
+        <div class="t-line" style="margin-top:8px;"><span class="t-prompt">→ </span><span class="t-comment"># 3 live products. 5 systems built.</span></div>
+        <div class="t-line"><span class="t-prompt">→ </span><span class="t-comment"># All before graduation. █</span></div>
+      </div>
+    </div>
+    <div class="q-stats">
+      <div class="q-stat">
+        <div class="q-stat-n">3</div>
+        <div class="q-stat-l">Live products</div>
+      </div>
+      <div class="q-stat">
+        <div class="q-stat-n">5</div>
+        <div class="q-stat-l">Systems built</div>
+      </div>
+      <div class="q-stat">
+        <div class="q-stat-n">500</div>
+        <div class="q-stat-l">Pkt/sec (EdgeDet)</div>
+      </div>
+      <div class="q-stat">
+        <div class="q-stat-n">95%</div>
+        <div class="q-stat-l">Uptime achieved</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW I WORK -->
+<section class="section identity" id="about">
+  <div class="sec-label"><span>00</span> How I work</div>
+  <div class="identity-grid reveal">
+    <div class="id-card">
+      <div class="id-icon">⚡</div>
+      <div class="id-title">I build with AI, not around it</div>
+      <div class="id-desc">AI is my <strong>10x lever</strong>. I use it to move faster, think bigger, and ship products that would take a team months — alone, in weeks. Taxwise has a full AI financial advisor. EdgeDet has an intelligent detection engine. This is my actual workflow.</div>
+      <div class="id-tag">AI-native builder</div>
+    </div>
+    <div class="id-card">
+      <div class="id-icon">🏗️</div>
+      <div class="id-title">Products first. Infrastructure that earns it.</div>
+      <div class="id-desc">I think about <strong>users before architecture</strong>. I've built for freelancers who overpay taxes, businesses wasting time scheduling, teams needing URL control. Then engineered the backend to hold it all at scale.</div>
+      <div class="id-tag">Product-minded engineer</div>
+    </div>
+    <div class="id-card">
+      <div class="id-icon">🔩</div>
+      <div class="id-title">I ship. Not just build.</div>
+      <div class="id-desc">Every project here is <strong>deployed and live</strong>. Not a demo. Not localhost. Taxwise is on Vercel with Supabase auth, Groq AI, and a freemium model. Slotly runs real booking flows. SnipLink handles real redirects.</div>
+      <div class="id-tag">Deployed to production</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="sec-label"><span>01</span> Products I've shipped</div>
+  <div class="products-header">
+    <h2 class="products-title">Real products.<br><em>Real users. Live.</em></h2>
+    <span class="products-hint">↓ All deployed on Vercel</span>
+  </div>
+
+  <!-- TAXWISE FEATURED -->
+  <div class="product-featured reveal">
+    <div class="product-card">
+      <div class="live-badge"><div class="dot"></div>Live — taxwise-delta.vercel.app</div>
+      <div class="p-num">Product 01 · Featured</div>
+      <h3 class="p-title">Taxwise</h3>
+      <div class="p-role">AI Financial Co-Pilot for Indian earners</div>
+      <p class="p-desc">
+        ClearTax helps you file. Taxwise helps you <strong>never overpay</strong>. An AI-powered year-round financial buddy for salaried workers, freelancers, and investors — with 44ADA auto-detection, a monthly tax health score, and an AI advisor that knows your full financial picture.
+        <br><br>
+        Built with a <strong>freemium model</strong>, investor demo mode, and support for all 4 ITR forms. This isn't a course project — it's a startup.
+      </p>
+      <div class="p-mockup">
+        <div class="mrow"><span class="mlabel">Tax Health Score</span><span class="vgreen">82 / 100 ↑</span></div>
+        <div class="sep"></div>
+        <div class="mrow"><span class="mlabel">Estimated Liability</span><span class="vyellow">₹1,24,800</span></div>
+        <div class="mrow"><span class="mlabel">Savings via 44ADA</span><span class="vgreen">₹62,400 saved</span></div>
+        <div class="sep"></div>
+        <div class="mrow"><span class="mlabel">80C Utilized</span><span style="color:var(--muted);font-size:.55rem;">₹1.1L / ₹1.5L</span></div>
+        <div class="mrow" style="margin-top:4px;align-items:center;"><span class="mlabel"> </span><div class="bar-wrap"><div class="bar-fill" style="width:73%"></div></div><span class="vyellow">73%</span></div>
+        <div class="sep"></div>
+        <div style="color:var(--accent);font-size:.6rem;">AI: "Invest ₹40K more in NPS before March 31 →"</div>
+      </div>
+      <div class="p-stack">
+        <span class="p-tag">Next.js</span><span class="p-tag">TypeScript</span><span class="p-tag">Supabase</span><span class="p-tag">Groq AI</span><span class="p-tag">PostgreSQL</span><span class="p-tag">Vercel</span>
+      </div>
+      <div class="p-links">
+        <a href="https://taxwise-delta.vercel.app" target="_blank" class="p-link primary">Live Demo ↗</a>
+        <a href="https://github.com/KaushikMuthumani/taxwise" target="_blank" class="p-link ghost">GitHub →</a>
+      </div>
+    </div>
+
+    <div class="product-card dark">
+      <div style="font-family:'Geist Mono',monospace;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted2);margin-bottom:20px;">Why this matters</div>
+      <div style="font-family:'Instrument Serif',serif;font-size:1.8rem;line-height:1.3;margin-bottom:24px;">"9 crore gig workers in India. Zero good tools for their taxes."</div>
+      <div style="font-size:.85rem;line-height:1.8;color:rgba(240,237,232,.5);margin-bottom:32px;">ClearTax is built for filing. Taxwise is built for <strong style="color:var(--text);">saving</strong>. The AI Advisor is the killer feature — knows the user's income, deductions, and regime, answers in plain language with real numbers.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-bottom:28px;">
+        <div style="background:var(--bg2);padding:18px 16px;"><div style="font-family:'Instrument Serif',serif;font-size:1.8rem;color:var(--accent);">4</div><div style="font-family:'Geist Mono',monospace;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px;">ITR forms covered</div></div>
+        <div style="background:var(--bg2);padding:18px 16px;"><div style="font-family:'Instrument Serif',serif;font-size:1.8rem;color:var(--accent);">₹999</div><div style="font-family:'Geist Mono',monospace;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px;">Pro tier / year</div></div>
+        <div style="background:var(--bg2);padding:18px 16px;"><div style="font-family:'Instrument Serif',serif;font-size:1.8rem;color:var(--accent);">Groq</div><div style="font-family:'Geist Mono',monospace;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px;">AI-powered advisor</div></div>
+        <div style="background:var(--bg2);padding:18px 16px;"><div style="font-family:'Instrument Serif',serif;font-size:1.8rem;color:var(--accent);">Live</div><div style="font-family:'Geist Mono',monospace;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px;">In production</div></div>
+      </div>
+      <div style="font-family:'Geist Mono',monospace;font-size:.6rem;color:var(--muted);line-height:1.9;border-top:1px solid var(--border);padding-top:20px;">
+        <div style="color:var(--accent);margin-bottom:8px;">Tech decisions worth noting:</div>
+        <div>→ Groq over OpenAI — 10x faster inference for chat</div>
+        <div>→ Supabase RLS for per-user data isolation</div>
+        <div>→ 44ADA auto-detection from uploaded bank PDFs</div>
+        <div>→ Investor demo at /demo — no login required</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLOTLY + SNIPLINK + EXP -->
+  <div class="product-row reveal" style="margin-top:1px;">
+    <div class="product-card">
+      <div class="live-badge"><div class="dot"></div>Live — slotly-two.vercel.app</div>
+      <div class="p-num">Product 02</div>
+      <h3 class="p-title">Slotly</h3>
+      <div class="p-role">Booking & Scheduling Platform</div>
+      <p class="p-desc">Full-featured appointment booking with <strong>auth, real-time availability</strong>, and clean booking flows — built for businesses that need scheduling without the enterprise overhead.</p>
+      <div class="p-mockup">
+        <div class="mrow"><span class="mlabel">Available slots today</span><span class="vgreen">8 open</span></div>
+        <div class="mrow"><span class="mlabel">Bookings this week</span><span class="vyellow">24 confirmed</span></div>
+        <div class="sep"></div>
+        <div style="color:var(--muted2);">Mon ████████░░ Tue ██████░░░░</div>
+        <div style="color:var(--muted2);">Wed ████░░░░░░ Thu █████████░</div>
+      </div>
+      <div class="p-stack">
+        <span class="p-tag">Next.js</span><span class="p-tag">TypeScript</span><span class="p-tag">Supabase</span><span class="p-tag">PostgreSQL</span>
+      </div>
+      <div class="p-links">
+        <a href="https://slotly-two.vercel.app" target="_blank" class="p-link primary">Live App ↗</a>
+        <a href="https://github.com/KaushikMuthumani/slotly" target="_blank" class="p-link ghost">GitHub →</a>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="live-badge"><div class="dot"></div>Live — snip-link-mocha.vercel.app</div>
+      <div class="p-num">Product 03</div>
+      <h3 class="p-title">SnipLink</h3>
+      <div class="p-role">URL Shortener & Link Management</div>
+      <p class="p-desc">Production URL shortener with <strong>auth, analytics, and custom slugs</strong> — full TypeScript, Supabase backend, and a clean management dashboard.</p>
+      <div class="p-mockup">
+        <div class="mrow"><span class="mlabel">snip.lk/taxwise</span><span class="vgreen">1,240 clicks</span></div>
+        <div class="mrow"><span class="mlabel">snip.lk/demo</span><span class="vyellow">847 clicks</span></div>
+        <div class="mrow"><span class="mlabel">snip.lk/cv</span><span style="color:var(--blue);">312 clicks</span></div>
+        <div class="sep"></div>
+        <div style="color:var(--muted2);">Last 7 days · ████████░░ trending ↑</div>
+      </div>
+      <div class="p-stack">
+        <span class="p-tag">Next.js</span><span class="p-tag">TypeScript</span><span class="p-tag">Supabase</span><span class="p-tag">Vercel</span>
+      </div>
+      <div class="p-links">
+        <a href="https://snip-link-mocha.vercel.app" target="_blank" class="p-link primary">Live App ↗</a>
+        <a href="https://github.com/KaushikMuthumani/SnipLink" target="_blank" class="p-link ghost">GitHub →</a>
+      </div>
+    </div>
+
+    <div class="product-card dark">
+      <div class="systems-badge">Work Experience</div>
+      <div class="p-num">Internship</div>
+      <h3 class="p-title" style="font-size:1.6rem;">Compass Solutions</h3>
+      <div class="p-role">Software Developer · Remote · Jun–Jul 2025</div>
+      <p class="p-desc" style="margin-bottom:auto;">Built <strong>backend logic</strong> for a financial decision support system — credit evaluation modules, DSCR/LTV eligibility rules, and an <strong>OCR pipeline</strong> extracting income data from unstructured bank PDFs.</p>
+      <div style="margin-top:24px;">
+        <div class="p-hl">Rule-based credit evaluation translating lending criteria into software logic</div>
+        <div class="p-hl">OCR pipeline: PDFs and scanned docs to structured financial data</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEMS -->
+<section class="section" id="systems" style="background:var(--bg2);">
+  <div class="sec-label"><span>02</span> Systems I've engineered</div>
+  <div style="margin-bottom:40px;font-family:'Instrument Serif',serif;font-size:1.3rem;font-style:italic;color:var(--muted);">The infrastructure side. Where things don't break.</div>
+  <div class="systems-grid reveal">
+
+    <div class="sys-card">
+      <div class="systems-badge">Final Year Project</div>
+      <div class="sys-title">EdgeDet — Threat Detection Engine</div>
+      <div class="sys-sub">Python · Docker · Linux · PCAP · IoT Security</div>
+      <div class="sys-desc">Modular real-time event processing for edge/IoT devices. 11 detection modules across Modbus, Zigbee, CoAP. Analyzes live network and system events with a plugin architecture, secure defaults, and anomaly detection.</div>
+      <div class="sys-metrics">
+        <div class="sys-metric"><span>&lt;50MB</span> memory</div>
+        <div class="sys-metric"><span>500</span> pkt/sec</div>
+        <div class="sys-metric"><span>11</span> detectors</div>
+      </div>
+      <div style="margin-top:16px;"><a href="https://github.com/KaushikMuthumani" target="_blank" class="p-link ghost" style="font-size:.58rem;">GitHub →</a></div>
+    </div>
+
+    <div class="sys-card">
+      <div class="systems-badge">Systems Engineering</div>
+      <div class="sys-title">QueueCTL — Job Queue System</div>
+      <div class="sys-sub">Java 21 · SQLite · Maven · Spark Java · Picocli</div>
+      <div class="sys-desc">Production-grade async job queue with persistent storage, multi-worker concurrency, automatic retries, and dead-letter handling. Thread pools + atomic DB-backed job claiming. Full crash recovery with zero data loss. CLI + real-time dashboard.</div>
+      <div class="sys-metrics">
+        <div class="sys-metric"><span>Zero</span> data loss on crash</div>
+        <div class="sys-metric"><span>CLI</span> + dashboard</div>
+      </div>
+      <div style="margin-top:16px;"><a href="https://github.com/KaushikMuthumani" target="_blank" class="p-link ghost" style="font-size:.58rem;">GitHub →</a></div>
+    </div>
+
+    <div class="sys-card">
+      <div class="systems-badge">DevOps / SRE</div>
+      <div class="sys-title">Scalable Microservices + CI/CD</div>
+      <div class="sys-sub">Flask · Kubernetes · GitHub Actions · Prometheus · Grafana</div>
+      <div class="sys-desc">End-to-end containerized deployment. 3-replica HA Kubernetes cluster with self-healing. GitHub Actions CI/CD with vulnerability scanning. Prometheus + Grafana for latency, CPU, memory, and throughput monitoring.</div>
+      <div class="sys-metrics">
+        <div class="sys-metric"><span>95%</span> uptime</div>
+        <div class="sys-metric"><span>67%</span> fewer manual steps</div>
+        <div class="sys-metric"><span>50+</span> req/sec</div>
+      </div>
+    </div>
+
+    <div class="sys-card">
+      <div class="systems-badge">Security Ops</div>
+      <div class="sys-title">Wazuh SIEM/XDR Lab</div>
+      <div class="sys-sub">Wazuh · Ubuntu · FIM · Log Analysis · Networking</div>
+      <div class="sys-desc">Centralized SIEM/XDR stack — Manager on Ubuntu, Windows endpoints, structured log pipelines, alert rules, and event correlation for Root Cause Analysis. File Integrity Monitoring on critical paths with simulated attack validation.</div>
+      <div class="sys-metrics">
+        <div class="sys-metric"><span>FIM</span> on critical paths</div>
+        <div class="sys-metric"><span>RCA</span> on incidents</div>
+      </div>
+    </div>
+
+    <div class="sys-card" style="grid-column:span 2;">
+      <div class="systems-badge">Distributed Systems</div>
+      <div class="sys-title">Hyperledger Iroha Blockchain Network</div>
+      <div class="sys-sub">Hyperledger Iroha · Docker · Python · C++ · Linux</div>
+      <div class="sys-desc">4-node distributed permissioned blockchain on Docker. Role-based access, permissions, node-level policies, consistent state across all peers. Fault tolerance verified by simulating node failures under load — consensus stability maintained throughout.</div>
+      <div class="sys-metrics">
+        <div class="sys-metric"><span>4</span> nodes</div>
+        <div class="sys-metric"><span>Fault-tolerant</span> consensus</div>
+        <div class="sys-metric"><span>Role-based</span> access control</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTS -->
+<section class="section" id="certs">
+  <div class="sec-label"><span>03</span> Credentials</div>
+  <div class="certs-flex reveal">
+    <div class="cert"><div class="cert-issuer">CCIO</div><div class="cert-name">Certified Cyber Crime Intervention Officer</div></div>
+    <div class="cert"><div class="cert-issuer">Amazon Web Services</div><div class="cert-name">AWS Academy Cloud Foundations</div></div>
+    <div class="cert"><div class="cert-issuer">Google Cloud</div><div class="cert-name">Google Cloud Computing Foundations</div></div>
+    <div class="cert"><div class="cert-issuer">KBA</div><div class="cert-name">Blockchain Foundation Program</div></div>
+    <div class="cert"><div class="cert-issuer">Cisco</div><div class="cert-name">Networking Basics</div></div>
+    <div class="cert" style="background:var(--surface);"><div class="cert-issuer">Amrita Vishwa Vidyapeetham</div><div class="cert-name">B.Tech CSE — Cyber Security Specialisation</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-top:1px;" class="reveal">
+    <div style="background:var(--bg2);padding:32px 28px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;">Workshop Co-Head</div>
+      <div style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:10px;">Anokha Techfest 2024 — Cyber Security Track</div>
+      <div style="font-size:.84rem;line-height:1.7;color:rgba(240,237,232,.45);">Led a 15-member team. Organised technical workshops and cybersecurity events for 100+ participants.</div>
+    </div>
+    <div style="background:var(--bg2);padding:32px 28px;">
+      <div style="font-family:'Geist Mono',monospace;font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;">Executive Committee Member</div>
+      <div style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:10px;">Blockchain Research Interest Group (B-RIG)</div>
+      <div style="font-size:.84rem;line-height:1.7;color:rgba(240,237,232,.45);">Contributed to blockchain R&D discussions and engaged with emerging distributed ledger technologies.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+  <div class="sec-label"><span>04</span> Let's talk</div>
+  <div class="contact-inner reveal">
+    <div class="contact-left">
+      <h2 class="contact-big">If you're building something <em>hard</em> — I want in.</h2>
+      <p class="contact-para">Looking for full-time roles as a Product Engineer or Backend Engineer. I move fast, think from first principles, and ship. Open to relocation anywhere.</p>
+      <div class="contact-links">
+        <a href="mailto:kaushikmuthumani7251@gmail.com" class="c-link">
+          <span class="c-label">Email</span>kaushikmuthumani7251@gmail.com
+        </a>
+        <a href="https://github.com/KaushikMuthumani" target="_blank" class="c-link">
+          <span class="c-label">GitHub</span>github.com/KaushikMuthumani
+        </a>
+        <a href="https://www.linkedin.com/in/kaushik-m-29320324b/" target="_blank" class="c-link">
+          <span class="c-label">LinkedIn</span>linkedin.com/in/kaushik-m-29320324b
+        </a>
+      </div>
+    </div>
+    <div>
+      <form class="form" id="cform">
+        <div class="fg">
+          <input type="text" class="fi" id="fn" placeholder="x" required>
+          <label class="fl" for="fn">Your Name</label>
+        </div>
+        <div class="fg">
+          <input type="email" class="fi" id="fe" placeholder="x" required>
+          <label class="fl" for="fe">Email</label>
+        </div>
+        <div class="fg">
+          <input type="text" class="fi" id="fc" placeholder="x">
+          <label class="fl" for="fc">Company / Role (optional)</label>
+        </div>
+        <div class="fg">
+          <textarea class="ft" id="fm" placeholder="x" required></textarea>
+          <label class="fl" for="fm">Message</label>
+        </div>
+        <button type="submit" class="fsub">Send it →</button>
+        <div class="fsuccess" id="fs">Got it — I'll reply within 24 hours.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="foot-l">© 2026 Kaushik M — Product Engineer</span>
+  <span class="foot-r">Salem, TN · Open to Relocation</span>
+</footer>
+
+<script>
+const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;cur2.style.left=rx+'px';cur2.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+});
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target);}});
+},{threshold:.06});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.querySelectorAll('.q-stat-n').forEach(el=>{
+  const raw=el.textContent,num=parseFloat(raw),suf=raw.replace(/[\d.]/g,'');
+  if(isNaN(num))return;
+  let done=false;
+  const o2=new IntersectionObserver(entries=>{
+    if(entries[0].isIntersecting&&!done){
+      done=true;let st=null;
+      function step(t){if(!st)st=t;const p=Math.min((t-st)/1400,1),ease=1-Math.pow(1-p,3);el.textContent=Math.round(num*ease)+suf;if(p<1)requestAnimationFrame(step);}
+      requestAnimationFrame(step);o2.unobserve(el);
+    }
+  });
+  o2.observe(el);
+});
+document.getElementById('cform').addEventListener('submit',function(e){
+  e.preventDefault();
+  const b=this.querySelector('.fsub');b.textContent='Sending...';b.disabled=true;
+  setTimeout(()=>{b.style.display='none';document.getElementById('fs').style.display='block';this.reset();},1000);
+});
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+  });
+});
+</script>
+</body>
+</html>
